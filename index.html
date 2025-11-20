@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inequality Quest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              game: {
+                dark: '#050510', // Deeper black/blue
+                card: '#13132b', // Dark purple/blue for cards
+                primary: '#00f0ff', // Cyan Neon
+                secondary: '#0aff60', // Green Neon
+                accent: '#ff0055', // Pink Neon
+                surface: '#1e1e38'
+              }
+            },
+            fontFamily: {
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+              sans: ['system-ui', 'sans-serif'],
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-20px)' },
+                }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #050510;
+        color: #e0e0e0;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #050510; }
+      ::-webkit-scrollbar-thumb { background: #333355; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+
+      /* Cyberpunk 3D Grid Animation */
+      .cyber-wrapper {
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        overflow: hidden;
+        z-index: -1;
+        background: radial-gradient(circle at 50% 0%, #1a1a40 0%, #050510 80%);
+      }
+
+      .cyber-grid {
+        position: absolute;
+        bottom: -50%;
+        left: -50%;
+        width: 200%;
+        height: 100%;
+        background: 
+          linear-gradient(transparent 0%, rgba(0, 240, 255, 0.2) 1px, transparent 2px),
+          linear-gradient(90deg, transparent 0%, rgba(0, 240, 255, 0.2) 1px, transparent 2px);
+        background-size: 60px 60px;
+        transform: perspective(500px) rotateX(60deg);
+        animation: grid-scroll 20s linear infinite;
+        mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40%);
+      }
+
+      @keyframes grid-scroll {
+        0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+        100% { transform: perspective(500px) rotateX(60deg) translateY(60px); }
+      }
+
+      /* Scanlines */
+      .scanlines {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(255,255,255,0),
+          rgba(255,255,255,0) 50%,
+          rgba(0,0,0,0.1) 50%,
+          rgba(0,0,0,0.1)
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.6;
+      }
+
+      /* Horizon Glow */
+      .horizon-glow {
+        position: absolute;
+        top: 30%;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        background: radial-gradient(ellipse at 50% 50%, rgba(0, 240, 255, 0.15), transparent 70%);
+        filter: blur(40px);
+      }
+
+      /* Utilities */
+      .text-neon-blue {
+        color: #00f0ff;
+        text-shadow: 0 0 5px rgba(0, 240, 255, 0.5), 0 0 10px rgba(0, 240, 255, 0.3);
+      }
+      .text-neon-pink {
+        color: #ff0055;
+        text-shadow: 0 0 5px rgba(255, 0, 85, 0.5), 0 0 10px rgba(255, 0, 85, 0.3);
+      }
+      .glass-panel {
+        background: rgba(19, 19, 43, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div class="cyber-wrapper">
+        <div class="horizon-glow"></div>
+        <div class="cyber-grid"></div>
+    </div>
+    <div class="scanlines"></div>
+    <div id="root" class="relative z-10"></div>
+  </body>
+</html>
